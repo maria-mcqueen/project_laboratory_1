@@ -12,6 +12,7 @@ public class PlayerMovement : MonoBehaviour
     private Animator animator;
     private float moveInput;
     private bool isGrounded;
+    private MovingPlatform currentPlatform;
 
     void Start()
     {
@@ -23,15 +24,26 @@ public class PlayerMovement : MonoBehaviour
     {
         moveInput = Input.GetAxisRaw("Horizontal");
 
-        rb.linearVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocity.y);
+        Collider2D groundHit = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+        isGrounded = groundHit != null;
+        animator.SetBool("IsGrounded", isGrounded);
+
+        if (groundHit != null && groundHit.CompareTag("MovingPlatform"))
+        {
+            currentPlatform = groundHit.GetComponent<MovingPlatform>();
+        }
+        else
+        {
+            currentPlatform = null;
+        }
+
+        float platformVelocityX = currentPlatform != null ? currentPlatform.Velocity.x : 0f;
+        rb.linearVelocity = new Vector2(moveInput * moveSpeed + platformVelocityX, rb.linearVelocity.y);
 
         animator.SetFloat("Speed", Mathf.Abs(moveInput));
 
         if (moveInput > 0) transform.localScale = new Vector3(1, 1, 1);
         else if (moveInput < 0) transform.localScale = new Vector3(-1, 1, 1);
-
-        isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
-        animator.SetBool("IsGrounded", isGrounded);
 
         if (Input.GetButtonDown("Jump") && isGrounded)
         {
