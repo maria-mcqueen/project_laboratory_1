@@ -3,6 +3,7 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
     [SerializeField] private float bounceForce = 8f;
+    [SerializeField] private int damageAmount = 2; // 2 = o inimă întreagă, 1 = jumătate
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -20,7 +21,8 @@ public class Enemy : MonoBehaviour
         }
         else
         {
-            Debug.Log("Player atins din lateral — aici legăm death screen-ul la pasul următor");
+            PlayerHealth playerHealth = collision.gameObject.GetComponent<PlayerHealth>();
+            playerHealth.TakeDamage(damageAmount);
         }
     }
 }
