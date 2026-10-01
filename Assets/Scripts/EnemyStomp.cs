@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Enemy : MonoBehaviour
+public class EnemyStomp : MonoBehaviour
 {
     [SerializeField] private float bounceForce = 8f;
     [SerializeField] private int damageAmount = 2; // 2 = o inimă întreagă, 1 = jumătate
