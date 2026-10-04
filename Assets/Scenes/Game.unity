@@ -15027,15 +15027,15 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.13896714
+    x: 0.14232558
     y: 0
-    width: 0.7211268
+    width: 0.71441865
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 6.4166665
+  orthographic size: 6.555556
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -15704,6 +15704,10 @@ PrefabInstance:
     - target: {fileID: 7868826852731782892, guid: 9ff420d5ca5d8b9409ff99c6c89a24b3, type: 3}
       propertyPath: damageAmount
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7868826852731782892, guid: 9ff420d5ca5d8b9409ff99c6c89a24b3, type: 3}
+      propertyPath: stompBounceForce
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8647830343714206493, guid: 9ff420d5ca5d8b9409ff99c6c89a24b3, type: 3}
       propertyPath: m_LocalPosition.x
@@ -34309,8 +34313,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a473f3ddf5993840a144a5ef9d30c3f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHit
-  bounceForce: 4
   damageAmount: 2
+  bounceForce: 4
 --- !u!1 &1112890245
 GameObject:
   m_ObjectHideFlags: 0
