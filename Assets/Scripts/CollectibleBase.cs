@@ -6,7 +6,7 @@ public abstract class CollectibleBase : MonoBehaviour
     {
         if (!other.CompareTag("Player")) return;
         OnCollected();
-        Destroy(gameObject);
+        GameManager.Instance.RemoveObject(gameObject);
     }
 
     protected abstract void OnCollected();

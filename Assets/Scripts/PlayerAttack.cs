@@ -37,7 +37,7 @@ public class PlayerAttack : MonoBehaviour
             }
             else
             {
-                Destroy(enemy.gameObject);
+                GameManager.Instance.RemoveObject(enemy.gameObject);
             }
         }
     }

@@ -15,7 +15,7 @@ public class EnemyStomp : EnemyBase
         if (isAbove && isFalling)
         {
             playerRb.linearVelocity = new Vector2(playerRb.linearVelocity.x, stompBounceForce);
-            Destroy(gameObject);
+            GameManager.Instance.RemoveObject(gameObject);
         }
         else
         {

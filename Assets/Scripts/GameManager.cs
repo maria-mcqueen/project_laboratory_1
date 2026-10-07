@@ -1,10 +1,14 @@
-using UnityEngine;
+using System.Collections.Generic;
 using TMPro;
+using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
     public int score = 0;
+    private Vector3 respawnPosition;
+    private List<GameObject> removedSinceCheckpoint = new List<GameObject>();
+    private int checkpointScore;
 
     [SerializeField] private TextMeshProUGUI scoreText;
     [SerializeField] private GameObject deathScreenPanel;
@@ -21,6 +25,8 @@ public class GameManager : MonoBehaviour
     {
         player = GameObject.FindGameObjectWithTag("Player");
         deathScreenPanel.SetActive(false);
+        respawnPosition = respawnPoint.position;
+        checkpointScore = score;
     }
 
     public void AddScore(int amount)
@@ -40,14 +46,35 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0f;
     }
 
+    public void SetCheckpoint(Vector3 newPosition)
+    {
+        respawnPosition = newPosition;
+        checkpointScore = score;           // scorul de până aici rămâne
+        removedSinceCheckpoint.Clear();    // ce am luat până aici rămâne luat
+    }
+
+    public void RemoveObject(GameObject obj)
+    {
+        obj.SetActive(false);
+        removedSinceCheckpoint.Add(obj);
+    }
+
     public void Respawn()
     {
         Time.timeScale = 1f;
         deathScreenPanel.SetActive(false);
 
+        foreach (GameObject obj in removedSinceCheckpoint)
+        {
+            obj.SetActive(true);
+        }
+        removedSinceCheckpoint.Clear();
+        score = checkpointScore;
+        scoreText.text = "Scor: " + score;
+
         Rigidbody2D rb = player.GetComponent<Rigidbody2D>();
         rb.linearVelocity = Vector2.zero;
-        player.transform.position = respawnPoint.position;
+        player.transform.position = respawnPosition;
 
         PlayerHealth health = player.GetComponent<PlayerHealth>();
         health.ResetHealth();
