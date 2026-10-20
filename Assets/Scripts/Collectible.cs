@@ -7,5 +7,6 @@ public class Collectible : CollectibleBase
     protected override void OnCollected()
     {
         GameManager.Instance.AddScore(scoreValue);
+        AudioManager.Instance.PlayCoin();
     }
 }
