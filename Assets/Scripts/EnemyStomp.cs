@@ -9,7 +9,7 @@ public class EnemyStomp : EnemyBase
         if (!IsPlayer(collision)) return;
 
         Rigidbody2D playerRb = collision.gameObject.GetComponent<Rigidbody2D>();
-        bool isAbove = collision.transform.position.y > transform.position.y;
+        bool isAbove = IsPlayerAbove(collision);
         bool isFalling = playerRb.linearVelocity.y <= 0.1f;
 
         if (isAbove && isFalling)
