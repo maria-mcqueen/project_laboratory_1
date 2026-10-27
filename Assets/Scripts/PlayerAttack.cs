@@ -6,6 +6,7 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private float attackRange = 0.6f;
     [SerializeField] private LayerMask enemyLayer;
     [SerializeField] private int attackDamage = 1;
+    [SerializeField] private SlashEffect slashEffect;
 
     private Animator animator;
 
@@ -26,6 +27,7 @@ public class PlayerAttack : MonoBehaviour
     {
         animator.SetTrigger("Attack");
         AudioManager.Instance.PlaySword();
+        if (slashEffect != null) slashEffect.Play();
 
         Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(attackPoint.position, attackRange, enemyLayer);
 
