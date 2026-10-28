@@ -8,19 +8,31 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private int attackDamage = 1;
     [SerializeField] private SlashEffect slashEffect;
 
+    [Header("Sabie")]
+    [SerializeField] private SwordSwing sword;     // sabia din mână (copil al lui Player)
+    [SerializeField] private bool hasSword = false; // bifat = pornește cu sabia (util la teste)
+
     private Animator animator;
 
     void Start()
     {
         animator = GetComponent<Animator>();
+        SetSword(hasSword); // arată sau ascunde sabia la pornire
     }
 
     void Update()
     {
-        if (Input.GetButtonDown("Fire1"))
+        if (hasSword && Input.GetButtonDown("Fire1"))
         {
             Attack();
         }
+    }
+
+    // Apelat de SwordPickup: true = a luat sabia, false = a pierdut-o (respawn)
+    public void SetSword(bool value)
+    {
+        hasSword = value;
+        if (sword != null) sword.gameObject.SetActive(value);
     }
 
     private void Attack()
@@ -28,6 +40,7 @@ public class PlayerAttack : MonoBehaviour
         animator.SetTrigger("Attack");
         AudioManager.Instance.PlaySword();
         if (slashEffect != null) slashEffect.Play();
+        if (sword != null) sword.Swing();
 
         Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(attackPoint.position, attackRange, enemyLayer);
 

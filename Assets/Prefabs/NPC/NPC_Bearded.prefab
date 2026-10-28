@@ -99,5 +99,29 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3456722947612851545, guid: fd6a5239de412c9479dc41ab4964f13a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -2846411368849543924}
   m_SourcePrefab: {fileID: 100100000, guid: fd6a5239de412c9479dc41ab4964f13a, type: 3}
+--- !u!1 &2187128491687228440 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3456722947612851545, guid: fd6a5239de412c9479dc41ab4964f13a, type: 3}
+  m_PrefabInstance: {fileID: 3576565032835647809}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &-2846411368849543924
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2187128491687228440}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f20e094dd25018e4487ccd7955228b34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyStomp
+  damageAmount: 2
+  bounceForce: 4
+  stompTolerance: 0.2
+  stompBounceForce: 8
