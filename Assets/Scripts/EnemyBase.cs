@@ -29,6 +29,7 @@ public abstract class EnemyBase : MonoBehaviour
     }
 
     // Apelat de sabie și de stomp
+    // Apelat de sabie și de stomp
     public void ReceiveHit(int damage)
     {
         currentHitPoints -= damage;
@@ -37,8 +38,11 @@ public abstract class EnemyBase : MonoBehaviour
             GameManager.Instance.RemoveObject(gameObject); // moare, reapare la respawn
             return;
         }
-        if (HealthBar != null) HealthBar.Show((float)currentHitPoints / hitPoints);
+        // nou: actualizează bara doar dacă e deja vizibilă (după ce te-a lovit el)
+        if (HealthBar != null && HealthBar.gameObject.activeSelf)
+            HealthBar.Show((float)currentHitPoints / hitPoints);
     }
+
 
     protected bool IsPlayer(Collision2D collision)
     {
@@ -54,6 +58,9 @@ public abstract class EnemyBase : MonoBehaviour
 
     protected void DamagePlayer(Collision2D collision, float customBounce)
     {
+        // nou: când inamicul te lovește, îi apare bara de viață
+        if (HealthBar != null) HealthBar.Show((float)currentHitPoints / hitPoints);
+
         PlayerHealth playerHealth = collision.gameObject.GetComponent<PlayerHealth>();
         playerHealth.TakeDamage(damageAmount);
 
