@@ -4,19 +4,51 @@ public abstract class EnemyBase : MonoBehaviour
 {
     [SerializeField] protected int damageAmount = 2;
     [SerializeField] protected float bounceForce = 4f;
-    [SerializeField] protected float stompTolerance = 0.2f; // cât pot intra tălpile în capul inamicului la aterizare
+    [SerializeField] protected float stompTolerance = 0.2f;
+
+    [Header("Viață")]
+    [SerializeField] protected int hitPoints = 1;   // câtă viață are (1 = moare din prima)
+    protected int currentHitPoints;
+
+    private EnemyHealthBar healthBar;
+    private EnemyHealthBar HealthBar
+    {
+        get
+        {
+            // caută bara printre copii, chiar dacă e dezactivată (true)
+            if (healthBar == null) healthBar = GetComponentInChildren<EnemyHealthBar>(true);
+            return healthBar;
+        }
+    }
+
+    // La pornire și la fiecare respawn: viața plină, bara ascunsă
+    protected virtual void OnEnable()
+    {
+        currentHitPoints = hitPoints;
+        if (HealthBar != null) HealthBar.Hide();
+    }
+
+    // Apelat de sabie și de stomp
+    public void ReceiveHit(int damage)
+    {
+        currentHitPoints -= damage;
+        if (currentHitPoints <= 0)
+        {
+            GameManager.Instance.RemoveObject(gameObject); // moare, reapare la respawn
+            return;
+        }
+        if (HealthBar != null) HealthBar.Show((float)currentHitPoints / hitPoints);
+    }
 
     protected bool IsPlayer(Collision2D collision)
     {
         return collision.gameObject.CompareTag("Player");
     }
 
-    // Jucătorul e "deasupra" dacă tălpile lui sunt la nivelul capului inamicului.
-    // Folosește marginile collider-elor, nu centrele, deci nu depinde de pivot sau orientare.
     protected bool IsPlayerAbove(Collision2D collision)
     {
-        float playerFeet = collision.collider.bounds.min.y;     // marginea de jos a jucătorului
-        float enemyHead = collision.otherCollider.bounds.max.y; // marginea de sus a inamicului
+        float playerFeet = collision.collider.bounds.min.y;
+        float enemyHead = collision.otherCollider.bounds.max.y;
         return playerFeet > enemyHead - stompTolerance;
     }
 

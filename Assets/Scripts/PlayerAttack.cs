@@ -5,12 +5,16 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private Transform attackPoint;
     [SerializeField] private float attackRange = 0.6f;
     [SerializeField] private LayerMask enemyLayer;
-    [SerializeField] private int attackDamage = 1;
+
+    // [SerializeField] private int attackDamage = 1;
+
     [SerializeField] private SlashEffect slashEffect;
 
     [Header("Sabie")]
     [SerializeField] private SwordSwing sword;     // sabia din mână (copil al lui Player)
     [SerializeField] private bool hasSword = false; // bifat = pornește cu sabia (util la teste)
+    public bool HasSword => hasSword; // alte scripturi pot întreba, dar nu pot modifica
+
 
     private Animator animator;
 
@@ -39,7 +43,7 @@ public class PlayerAttack : MonoBehaviour
     {
         animator.SetTrigger("Attack");
         AudioManager.Instance.PlaySword();
-        if (slashEffect != null) slashEffect.Play();
+        if (slashEffect != null) slashEffect.Play(SwordUpgrade.Level);
         if (sword != null) sword.Swing();
 
         Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(attackPoint.position, attackRange, enemyLayer);
@@ -49,12 +53,15 @@ public class PlayerAttack : MonoBehaviour
             EnemyBoss boss = enemy.GetComponent<EnemyBoss>();
             if (boss != null)
             {
-                boss.TakeDamage(attackDamage);
+                boss.TakeDamage(SwordUpgrade.Damage);
+                continue; // boss-ul are deocamdată sistemul lui
             }
+
+            EnemyBase enemyBase = enemy.GetComponent<EnemyBase>();
+            if (enemyBase != null)
+                enemyBase.ReceiveHit(SwordUpgrade.Damage);
             else
-            {
-                GameManager.Instance.RemoveObject(enemy.gameObject);
-            }
+                GameManager.Instance.RemoveObject(enemy.gameObject); // inamici fără EnemyBase, ca înainte
         }
     }
 
@@ -64,3 +71,4 @@ public class PlayerAttack : MonoBehaviour
         Gizmos.DrawWireSphere(attackPoint.position, attackRange);
     }
 }
+

@@ -3,6 +3,7 @@ using UnityEngine;
 public class EnemyStomp : EnemyBase
 {
     [SerializeField] private float stompBounceForce = 8f;
+    [SerializeField] private int stompDamage = 1;
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -15,7 +16,7 @@ public class EnemyStomp : EnemyBase
         if (isAbove && isFalling)
         {
             playerRb.linearVelocity = new Vector2(playerRb.linearVelocity.x, stompBounceForce);
-            GameManager.Instance.RemoveObject(gameObject);
+            ReceiveHit(stompDamage);
         }
         else
         {

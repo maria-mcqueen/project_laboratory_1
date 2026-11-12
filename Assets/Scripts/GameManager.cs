@@ -26,6 +26,7 @@ public class GameManager : MonoBehaviour
         player = GameObject.FindGameObjectWithTag("Player");
         deathScreenPanel.SetActive(false);
         respawnPosition = respawnPoint.position;
+        SwordUpgrade.SaveCheckpoint();
         checkpointScore = score;
     }
 
@@ -50,6 +51,7 @@ public class GameManager : MonoBehaviour
     {
         respawnPosition = newPosition;
         checkpointScore = score;           // scorul de până aici rămâne
+        SwordUpgrade.SaveCheckpoint();
         removedSinceCheckpoint.Clear();    // ce am luat până aici rămâne luat
     }
 
@@ -70,6 +72,7 @@ public class GameManager : MonoBehaviour
         }
         removedSinceCheckpoint.Clear();
         score = checkpointScore;
+        SwordUpgrade.RestoreCheckpoint();
         scoreText.text = "Scor: " + score;
 
         Rigidbody2D rb = player.GetComponent<Rigidbody2D>();
