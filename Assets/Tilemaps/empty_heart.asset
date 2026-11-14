@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: tile_0044_0
+  m_Name: empty_heart
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
-  m_Sprite: {fileID: 4145867705145679658, guid: b5dc45e132aaeae4bb90624a860ab65a, type: 3}
+  m_Sprite: {fileID: -210744323198487463, guid: 13ffa19ff49b8c8468b047a38de1a3e6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1

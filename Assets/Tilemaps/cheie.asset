@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: tile_0045_0
+  m_Name: cheie
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
-  m_Sprite: {fileID: -5161630515522921098, guid: 0c84d25641af1e240be518f47e3a2848, type: 3}
+  m_Sprite: {fileID: -4732728142920327538, guid: b1a079a3e0071994da0fe5074fdf6ab4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1
