@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Thing_Override
+  m_Controller: {fileID: 9100000, guid: 13c9ee71190488140b2d5a6cf55a3094, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 3bebf3931ddaeb945b51b7b61295a0f4, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: fc121ccf77f75444c9e98b966f48dfe0, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: d20f6800f70e8fb43975696a93c5218f, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 88bce17c19ad0ab49a6dfa3c7f13a478, type: 2}

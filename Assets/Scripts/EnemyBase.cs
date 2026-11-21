@@ -8,6 +8,7 @@ public abstract class EnemyBase : MonoBehaviour
 
     [Header("Viață")]
     [SerializeField] protected int hitPoints = 1;   // câtă viață are (1 = moare din prima)
+    [SerializeField] protected GameObject deathEffect; // efect la moarte (opțional)
     protected int currentHitPoints;
 
     private EnemyHealthBar healthBar;
@@ -35,6 +36,8 @@ public abstract class EnemyBase : MonoBehaviour
         currentHitPoints -= damage;
         if (currentHitPoints <= 0)
         {
+            if (deathEffect != null)
+                Instantiate(deathEffect, transform.position, Quaternion.identity);
             GameManager.Instance.RemoveObject(gameObject); // moare, reapare la respawn
             return;
         }
