@@ -20,6 +20,8 @@ public class EnemyChase : MonoBehaviour
     private Vector2 home;
     private bool chasing;
     private float pauseTimer;
+    private PlayerHide playerHide;
+
 
     void Awake()
     {
@@ -42,7 +44,8 @@ public class EnemyChase : MonoBehaviour
     void Start()
     {
         GameObject p = GameObject.FindGameObjectWithTag("Player");
-        if (p != null) player = p.transform;
+        if (p != null) { player = p.transform; 
+            playerHide = p.GetComponent<PlayerHide>(); }
     }
 
     void FixedUpdate()
@@ -50,8 +53,9 @@ public class EnemyChase : MonoBehaviour
         if (player == null) return;
 
         float distance = Vector2.Distance(rb.position, player.position);
-        if (!chasing && distance <= detectionRange) chasing = true;   // te-a văzut
-        else if (chasing && distance > loseRange) chasing = false;    // te-a pierdut
+        bool visible = playerHide == null || !playerHide.IsHidden;
+        if (!chasing && visible && distance <= detectionRange) chasing = true;        // te-a văzut
+        else if (chasing && (!visible || distance > loseRange)) chasing = false;      // te-a pierdut
 
         // Patrularea merge doar cât timp nu te urmărește
         if (patrol != null) patrol.enabled = !chasing;

@@ -157,7 +157,8 @@ GameObject:
   - component: {fileID: 1454513168505395455}
   - component: {fileID: 462766975405068364}
   - component: {fileID: 5858541828448788918}
-  m_Layer: 0
+  - component: {fileID: -5557904908636854431}
+  m_Layer: 7
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -388,6 +389,19 @@ MonoBehaviour:
   slashEffect: {fileID: 7059954137791953918}
   sword: {fileID: 987922542266697521}
   hasSword: 0
+--- !u!114 &-5557904908636854431
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3253422525361968524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 006be51fb8d97e642a1b490ae76e20af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHide
+  hiddenAlpha: 0.6
 --- !u!1 &8206029471660716874
 GameObject:
   m_ObjectHideFlags: 0

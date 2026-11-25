@@ -15,6 +15,7 @@ public class EnemyShooter : MonoBehaviour
     private bool hasSpeedParam;
     private float timer;
     private bool attacking;
+    private PlayerHide playerHide;
 
     void Awake()
     {
@@ -29,6 +30,7 @@ public class EnemyShooter : MonoBehaviour
     {
         GameObject p = GameObject.FindGameObjectWithTag("Player");
         if (p != null) player = p.transform;
+        playerHide = p.GetComponent<PlayerHide>();
     }
 
     void OnEnable()
@@ -41,7 +43,10 @@ public class EnemyShooter : MonoBehaviour
     {
         if (player == null) return;
 
-        bool inRange = Vector2.Distance(transform.position, player.position) <= range;
+        //bool inRange = Vector2.Distance(transform.position, player.position) <= range;
+
+        bool hidden = playerHide != null && playerHide.IsHidden;
+        bool inRange = !hidden && Vector2.Distance(transform.position, player.position) <= range;
 
         if (inRange && !attacking) timer = firstShotDelay; // tocmai te-a observat
         attacking = inRange;
