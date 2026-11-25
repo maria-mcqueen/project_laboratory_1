@@ -158,6 +158,7 @@ GameObject:
   - component: {fileID: 462766975405068364}
   - component: {fileID: 5858541828448788918}
   - component: {fileID: -5557904908636854431}
+  - component: {fileID: -1408540717337953233}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -402,6 +403,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHide
   hiddenAlpha: 0.6
+--- !u!114 &-1408540717337953233
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3253422525361968524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a83e470a7025a6249b4e19abc66bdd0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerClimb
+  climbSpeed: 3
 --- !u!1 &8206029471660716874
 GameObject:
   m_ObjectHideFlags: 0
